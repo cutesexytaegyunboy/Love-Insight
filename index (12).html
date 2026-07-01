@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#D4527E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LOVE INSIGHT" />
+  <title>💕 LOVE INSIGHT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Gaegu:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== 리셋 ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ===== IC 하얀분필3 폰트 (아이클릭아트) =====
+       iclickart.co.kr는 로그인 + 유료/무료 회원 다운로드가 필요한 라이선스 폰트 서비스라
+       이 코드에서 폰트 파일을 직접 내려받아 넣어둘 수는 없어요.
+       아래 안내대로 폰트 파일을 받아서 /fonts 폴더에 넣어주시면 바로 적용됩니다. */
+    @font-face {
+      font-family: 'IC하얀분필3';
+      src: url('./fonts/IC하얀분필3.woff2') format('woff2'),
+           url('./fonts/IC하얀분필3.woff')  format('woff'),
+           url('./fonts/IC하얀분필3.ttf')   format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --pink:          #D4527E;
+      --pink-light:    #FFF0F5;
+      --pink-mid:      #FFD6E4;
+      --pink-soft:     #FFF5F8;
+      --pink-border:   #FFE0EC;
+      --pink-btn:      #F5B8CC;
+      --purple:        #D4527E;
+      --purple-light:  #FFF0F5;
+      --purple-mid:    #FFD6E4;
+      --white:         #FFFFFF;
+      --gray:          #B0AEBA;
+      --gray-dark:     #6B6B80;
+      --gray-light:    #FAF8FB;
+      --text:          #3D2B3D;
+      --radius:        20px;
+      --shadow:        0 4px 24px rgba(212,82,126,0.10);
+      --font-cute:     'IC하얀분필3', 'Gowun Dodum', 'Gaegu', 'Apple SD Gothic Neo', sans-serif;
+      --font-body:     'IC하얀분필3', 'Gowun Dodum', 'Apple SD Gothic Neo', sans-serif;
+    }
+
+    /* 전체 페이지 모든 글씨에 폰트 적용 */
+    * { font-family: 'IC하얀분필3', 'Gowun Dodum', var(--font-body); }
+
+    /* Tabler 아이콘 폰트 강제 복원 — 전역 * 규칙보다 뒤에 선언해야 우선순위 보장 */
+    i.ti { font-family: 'tabler-icons' !important; font-style: normal !important; }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(160deg, #FFF5F8 0%, #FFF0F5 50%, #FFF8FB 100%);
+      min-height: 100vh;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+    }
+
+    #app {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: auto;
+    }
+
+    /* ===== 화면 전환 ===== */
+    .screen { display: none; flex-direction: column; gap: 14px; }
+    .screen.active { display: flex; }
+
+    /* ===== 카드 ===== */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== Welcome Page ===== */
+    .welcome-screen {
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 0;
+      background: linear-gradient(160deg, #FFF5F8 0%, #FFF0F5 50%, #FFF5F8 100%);
+    }
+    .welcome-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--white);
+      border-radius: 28px;
+      padding: 40px 30px 32px;
+      box-shadow: 0 12px 40px rgba(212,82,126,0.13);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: welcomeRise 0.7s cubic-bezier(0.22, 0.9, 0.32, 1) 0.05s forwards;
+    }
+    @keyframes welcomeRise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .welcome-heart {
+      font-size: 40px;
+      line-height: 1;
+      display: inline-block;
+      animation: welcomeBeat 1.6s ease-in-out infinite;
+    }
+    @keyframes welcomeBeat {
+      0%, 100% { transform: scale(1); }
+      15%      { transform: scale(1.18); }
+      30%      { transform: scale(1); }
+      45%      { transform: scale(1.12); }
+      60%      { transform: scale(1); }
+    }
+    .welcome-title {
+      font-family: var(--font-cute);
+      font-size: 30px;
+      font-weight: 700;
+      margin: 10px 0 6px;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.5px;
+    }
+    .welcome-question {
+      font-size: 14.5px;
+      color: var(--gray-dark);
+      margin-bottom: 22px;
+    }
+    .welcome-divider {
+      width: 40px;
+      height: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      margin: 0 auto 22px;
+    }
+    .welcome-body {
+      text-align: left;
+      background: linear-gradient(135deg, var(--pink-light), var(--purple-light));
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 26px;
+    }
+    .welcome-greeting {
+      font-family: var(--font-cute);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .welcome-desc {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+    .welcome-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .welcome-list li {
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .welcome-list li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      flex-shrink: 0;
+    }
+    .welcome-cta-line {
+      font-size: 13px;
+      color: var(--gray-dark);
+      line-height: 1.7;
+      margin: 0;
+    }
+    .welcome-start-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 16px;
+      font-family: var(--font-cute);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(196,132,252,0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .welcome-start-btn:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 12px 26px rgba(196,132,252,0.45);
+    }
+    .welcome-start-btn:active {
+      transform: translateY(0) scale(0.985);
+    }
+    .welcome-hint {
+      font-size: 11.5px;
+      color: var(--gray);
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+
+    /* ===== 로고 ===== */
+    .logo {
+      text-align: center;
+      padding: 28px 0 6px;
+    }
+    .logo-heart { font-size: 52px; line-height: 1; margin-bottom: 8px; display: block; }
+    .logo-heart.ti, .welcome-heart.ti, .ranking-trophy.ti {
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    /* ===== SVG 라인 아이콘 색상 규칙 (외부 아이콘 폰트 대체) ===== */
+    .icon-badge, .kw-badge, .menu-icon-emoji { color: #fff; }
+    .logo-heart, .welcome-heart, .ranking-trophy,
+    .solution-ask-icon, .solution-reveal-icon, .empty-state .empty-icon {
+      color: var(--pink);
+    }
+    .history-header svg { color: var(--pink); }
+    .back-btn svg, .btn svg, .pw-toggle svg { color: inherit; }
+
+    /* ===== 기존 ===== */
+    .logo-heart:not(.ti),
+    .welcome-heart:not(.ti),
+    .ranking-trophy:not(.ti),
+    .menu-icon:not(.ti),
+    .solution-ask-icon,
+    .solution-reveal-icon:not(.ti),
+    .user-badge-icon,
+    .empty-state .empty-icon:not(.ti) {
+      -webkit-text-fill-color: initial;
+      background: none;
+      background-clip: unset;
+      -webkit-background-clip: unset;
+    }
+    .menu-icon.ti {
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .btn .ti, .back-btn .ti {
+      margin-right: 6px;
+      vertical-align: -2px;
+    }
+    .logo-title {
+      font-family: var(--font-cute);
+      font-size: 30px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+    }
+    .logo-sub {
+      font-family: var(--font-cute);
+      font-size: 14px;
+      color: var(--gray);
+      margin-top: 6px;
+    }
+
+    /* ===== 섹션 제목 ===== */
+    .section-title {
+      font-family: var(--font-cute);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .section-sub {
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 10px;
+    }
+
+    /* ===== keyword 뱃지 ===== */
+    .kw-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 13px;
+      vertical-align: -4px;
+      margin-right: 3px;
+      flex-shrink: 0;
+    }
+    .icon-badge .ti,
+    .kw-badge .ti,
+    .pw-toggle .ti,
+    .menu-icon .ti,
+    .result-section-title .ti,
+    .compat-label .ti,
+    .back-btn .ti,
+    .btn .ti,
+    .logo-heart.ti,
+    .welcome-heart.ti,
+    .ranking-trophy.ti,
+    .ranking-trophy .ti {
+      font-family: 'tabler-icons' !important;
+    }
+    .icon-badge .ti,
+    .kw-badge .ti {
+      -webkit-text-fill-color: #fff !important;
+      background: none !important;
+      background-clip: unset !important;
+      -webkit-background-clip: unset !important;
+      color: #fff !important;
+      font-size: inherit;
+    }
+
+    /* ===== 비밀번호 눈 토글 ===== */
+    .pw-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pw-wrap input {
+      flex: 1;
+      padding-right: 46px;
+    }
+    .pw-toggle {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--gray);
+      font-size: 18px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      transition: color 0.15s;
+    }
+    .pw-toggle:hover { color: var(--pink); }
+    .pw-toggle .ti {
+      -webkit-text-fill-color: currentColor !important;
+      background: none !important;
+      -webkit-background-clip: unset !important;
+      background-clip: unset !important;
+    }
+
+    /* ===== 입력창 ===== */
+    .input-group { display: flex; flex-direction: column; gap: 10px; }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid #FFE0EC;
+      border-radius: 14px;
+      font-size: 15px;
+      font-family: var(--font-body);
+      background: #FAFAFA;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(212,82,126,0.12);
+      background: var(--white);
+    }
+    input::placeholder { color: #F5A0C0; }
+
+    /* ===== 버튼 ===== */
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 99px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: var(--font-cute);
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s, box-shadow 0.15s;
+      letter-spacing: 0.3px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(212,82,126,0.25);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(212,82,126,0.35); }
+    .btn-secondary {
+      background: var(--purple-light);
+      color: var(--purple);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #FFE0EC;
+      color: var(--gray-dark);
+    }
+    .btn-pink-outline {
+      background: var(--pink-light);
+      color: var(--pink);
+      border: none;
+    }
+
+    /* ===== 링크 텍스트 ===== */
+    .link-text {
+      text-align: center;
+      font-size: 13px;
+      color: var(--gray);
+      font-family: var(--font-body);
+    }
+    .link-text span {
+      color: var(--purple);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* ===== 알림 ===== */
+    .alert {
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font-cute);
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert-error   { background: #FEE2E2; color: #DC2626; }
+    .alert-success { background: #D1FAE5; color: #059669; }
+
+    /* ===== 유저 배지 ===== */
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: linear-gradient(90deg, var(--pink-light), var(--purple-light));
+      border-radius: 16px;
+    }
+    .user-badge-icon { font-size: 26px; }
+    .user-badge-name {
+      font-family: var(--font-cute);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .user-badge-sub { font-size: 12px; color: var(--gray-dark); margin-top: 2px; }
+
+    /* ===== 메인 메뉴 카드 ===== */
+    .menu-grid { display: flex; flex-direction: column; gap: 10px; }
+
+    .menu-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.2s, transform 0.1s;
+    }
+    .menu-card:hover  { border-color: var(--purple-mid); }
+    .menu-card:active { transform: scale(0.98); }
+
+    .menu-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .menu-icon .ti {
+      font-family: 'tabler-icons' !important;
+      font-size: 22px;
+      line-height: 1;
+      -webkit-text-fill-color: #fff !important;
+      background: none !important;
+      -webkit-background-clip: unset !important;
+      background-clip: unset !important;
+      color: #fff !important;
+    }
+    /* 외부 아이콘 폰트(tabler-icons) 로딩 실패 시에도 항상 보이는
+       네이티브 이모지 메뉴 아이콘 (네트워크 의존성 제거) */
+    .menu-icon-emoji {
+      font-size: 22px;
+      line-height: 1;
+    }
+    .menu-info { flex: 1; }
+    .menu-name {
+      font-family: var(--font-cute);
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .menu-desc { font-size: 12px; color: var(--gray); margin-top: 2px; }
+    .menu-arrow { color: #F5A0C0; font-size: 20px; }
+
+    /* ===== LOVE-TI 인기 순위 카드 ===== */
+    .ranking-card {
+      padding: 30px 24px 26px;
+      border-radius: 24px;
+      margin-top: 4px;
+      border: 1.5px solid var(--purple-mid);
+    }
+    .ranking-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+    .ranking-trophy {
+      font-size: 30px;
+      line-height: 1;
+    }
+    .ranking-title {
+      font-family: var(--font-cute);
+      font-size: 21px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .ranking-sub {
+      font-size: 12px;
+      color: var(--gray);
+      margin: 4px 0 18px;
+    }
+    .ranking-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ranking-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ranking-rank {
+      width: 26px;
+      flex-shrink: 0;
+      text-align: center;
+      font-size: 14px;
+      font-family: var(--font-cute);
+      font-weight: 700;
+      color: var(--gray-dark);
+    }
+    .ranking-type-label {
+      width: 56px;
+      flex-shrink: 0;
+      font-family: var(--font-cute);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .ranking-bar-wrap {
+      flex: 1;
+      height: 16px;
+      background: var(--purple-light);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .ranking-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      transition: width 0.9s cubic-bezier(0.22, 0.9, 0.32, 1);
+    }
+    .ranking-count {
+      width: 46px;
+      flex-shrink: 0;
+      text-align: right;
+      font-family: var(--font-cute);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .ranking-empty {
+      text-align: center;
+      padding: 26px 8px 10px;
+      color: var(--gray);
+      font-family: var(--font-cute);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    @media (max-width: 360px) {
+      .ranking-card { padding: 22px 16px 20px; }
+      .ranking-type-label { width: 46px; font-size: 13px; }
+      .ranking-rank { width: 20px; font-size: 12px; }
+      .ranking-count { width: 40px; font-size: 12px; }
+    }
+
+    /* ===== 진행바 ===== */
+    .progress-bar-wrap {
+      background: var(--purple-light);
+      border-radius: 99px;
+      height: 9px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+    .progress-label {
+      font-family: var(--font-cute);
+      text-align: right;
+      font-size: 12px;
+      color: var(--gray);
+      margin-top: 5px;
+    }
+
+    /* ===== 검사 문항 ===== */
+    .question-num {
+      font-family: var(--font-cute);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 6px;
+    }
+    .question-text {
+      font-family: var(--font-cute);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    .choice-btn {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      border: 2px solid #FFE0EC;
+      border-radius: 14px;
+      background: var(--white);
+      font-size: 14px;
+      font-family: var(--font-cute);
+      font-weight: 400;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .choice-btn:hover { border-color: var(--pink); background: var(--pink-light); }
+    .choice-btn.selected {
+      border-color: var(--purple);
+      background: var(--purple-light);
+      font-weight: 700;
+      color: #D4527E;
+    }
+
+    /* ===== 결과 화면 ===== */
+    .result-type-box {
+      text-align: center;
+      padding: 30px 20px 22px;
+      background: #FFF0F5;
+      border-radius: var(--radius);
+      border: 1.5px solid #FFD6E4;
+    }
+    .result-type {
+      font-family: var(--font-cute);
+      font-size: 52px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 6px;
+    }
+    .result-nickname {
+      font-family: var(--font-cute);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 8px;
+    }
+    .result-tag {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 14px;
+      background: var(--pink-light);
+      color: var(--pink);
+      border-radius: 99px;
+      font-size: 12px;
+      font-family: var(--font-cute);
+      font-weight: 700;
+    }
+
+    .result-section {
+      background: #FFF8FB;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      border: 1px solid #FFE8F2;
+    }
+    .result-section-title {
+      font-family: var(--font-cute);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pink);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    /* result-section-title 안의 아이콘 뱃지 */
+    .result-section-title .icon-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .icon-badge.pink  { background: #D4527E; color: #fff; }
+    .icon-badge.rose  { background: #F07090; color: #fff; }
+    .icon-badge.mauve { background: #E8809A; color: #fff; }
+    .icon-badge.blush { background: #C04068; color: #fff; }
+    .result-section-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    /* ===== 궁합 섹션 ===== */
+    .compat-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 0;
+    }
+    .compat-card {
+      flex: 1;
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .compat-card.good  { background: #FFF0F5; border: 2px solid #FFD6E4; }
+    .compat-card.bad   { background: #F5F5F5; border: 2px solid #E8E8E8; }
+    .compat-label {
+      font-family: var(--font-cute);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .compat-label.good { color: var(--pink); }
+    .compat-label.bad  { color: #888; }
+    .compat-type {
+      font-family: var(--font-cute);
+      font-size: 22px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 4px;
+    }
+    .compat-card.bad .compat-type {
+      background: linear-gradient(90deg, #AAA, #888);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .compat-name {
+      font-family: var(--font-cute);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .compat-desc { font-size: 11px; color: var(--gray-dark); line-height: 1.5; }
+
+    /* ===== 검사 기록 ===== */
+    .history-header {
+      font-family: var(--font-cute);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .history-sub {
+      font-size: 12px;
+      color: var(--gray);
+      margin-bottom: 14px;
+    }
+    .history-item {
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(212,82,126,0.08);
+      margin-bottom: 12px;
+      overflow: hidden;
+      border: 1.5px solid #FFF0F5;
+    }
+    .history-item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 10px;
+    }
+    .history-type-wrap { display: flex; align-items: center; gap: 10px; }
+    .history-type {
+      font-family: var(--font-cute);
+      font-size: 22px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .history-nickname {
+      font-family: var(--font-cute);
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 700;
+    }
+    .history-date {
+      font-size: 11px;
+      color: var(--gray);
+      text-align: right;
+    }
+    .history-item-body {
+      padding: 0 16px 14px;
+      border-top: 1px dashed #FFE0EC;
+      padding-top: 10px;
+    }
+    .history-desc {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--gray-dark);
+    }
+
+    /* ===== 오늘의 해결책 ===== */
+    .solution-ask {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .solution-ask-icon { font-size: 52px; margin-bottom: 14px; display: block; }
+    .solution-ask-text {
+      font-family: var(--font-cute);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+    .solution-ask-sub {
+      font-size: 13px;
+      color: var(--gray);
+      margin-bottom: 24px;
+    }
+    .solution-btn-row { display: flex; gap: 10px; }
+    .solution-btn-row .btn { flex: 1; }
+
+    .solution-reveal {
+      text-align: center;
+      padding: 24px 20px;
+      background: linear-gradient(135deg, #FFF0F5, #FFF0F5);
+      border-radius: var(--radius);
+    }
+    .solution-reveal-icon {
+      font-size: 40px; margin-bottom: 12px; display: block;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .solution-reveal-text {
+      font-family: var(--font-cute);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    /* ===== 빈 상태 ===== */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--gray);
+    }
+    .empty-state .empty-icon { font-size: 44px; margin-bottom: 12px; display: block; }
+    .empty-state p {
+      font-family: var(--font-cute);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    /* ===== 뒤로가기 ===== */
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      font-size: 14px;
+      font-family: var(--font-cute);
+      color: var(--gray-dark);
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .back-btn:hover { color: var(--purple); }
+
+    .divider { height: 1px; background: #FFF0F5; margin: 4px 0; }
+
+    /* ===== 반응형 ===== */
+    @media (max-width: 360px) {
+      .card { padding: 18px 14px; }
+      .result-type { font-size: 40px; }
+      .compat-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ⓪ Welcome 화면 -->
+  <div id="screen-welcome" class="screen active welcome-screen">
+    <div class="welcome-card">
+      <span class="welcome-heart"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 21s-7.5-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2 4.5-9.5 9-9.5 9z"/></svg></span>
+      <div class="welcome-title">LOVE INSIGHT</div>
+      <div class="welcome-question">당신의 사랑은 어떤 모습인가요?</div>
+      <div class="welcome-divider"></div>
+      <div class="welcome-body">
+        <div class="welcome-greeting">환영합니다!</div>
+        <div class="welcome-desc">
+          LOVE INSIGHT는 간단한 심리 질문을 통해<br>
+          당신만의 LOVE-TI(연애 성향)를<br>
+          분석하는 프로그램입니다.
+        </div>
+        <ul class="welcome-list">
+          <li>나의 연애 스타일</li>
+          <li>성향별 장점과 단점</li>
+          <li>더 좋은 관계를 위한 해결 방법</li>
+        </ul>
+        <p class="welcome-cta-line">잠시 시간을 내어<br>당신의 LOVE-TI를 알아보세요.</p>
+      </div>
+      <button class="welcome-start-btn" onclick="welcomeStart()">💖 시작하기</button>
+      <div class="welcome-hint">당신의 사랑을 조금 더 이해하는<br>첫걸음을 시작해보세요.</div>
+    </div>
+  </div>
+
+  <!-- ① 시작 화면 -->
+  <div id="screen-start" class="screen">
+    <div class="logo">
+      <span class="logo-heart"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 21s-7.5-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2 4.5-9.5 9-9.5 9z"/></svg></span>
+      <div class="logo-title">LOVE INSIGHT</div>
+      <div class="logo-sub">나의 사랑 유형을 알아봐요</div>
+    </div>
+    <div class="card">
+      <div class="input-group">
+        <button class="btn btn-primary" onclick="showScreen('login')">로그인</button>
+        <button class="btn btn-secondary" onclick="showScreen('signup')">회원가입</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 회원가입 -->
+  <div id="screen-signup" class="screen">
+    <div class="logo">
+      <span class="logo-heart"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><circle cx="12" cy="8" r="2.1"/><circle cx="16" cy="12" r="2.1"/><circle cx="12" cy="16" r="2.1"/><circle cx="8" cy="12" r="2.1"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+      <div class="logo-title">회원가입</div>
+    </div>
+    <div class="card">
+      <button class="back-btn" onclick="showScreen('start')">← 돌아가기</button>
+      <div style="height:14px"></div>
+      <div class="section-title">반가워요! 👋</div>
+      <div class="section-sub">정보를 입력하고 시작해요</div>
+      <div class="input-group">
+        <input type="text" id="signup-name" placeholder="이름을 입력하세요" maxlength="20" />
+        <input type="text" id="signup-id" placeholder="아이디를 입력하세요" maxlength="20" />
+        <div class="pw-wrap">
+          <input type="password" id="signup-pw" placeholder="비밀번호를 입력하세요" maxlength="30" />
+          <button type="button" class="pw-toggle" onclick="togglePw('signup-pw',this)" tabindex="-1" aria-label="비밀번호 보기">
+            <span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          </button>
+        </div>
+        <div id="signup-alert" class="alert"></div>
+        <button class="btn btn-primary" onclick="signup()"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>가입하기</button>
+      </div>
+    </div>
+    <p class="link-text">이미 계정이 있나요? <span onclick="showScreen('login')">로그인하기</span></p>
+  </div>
+
+  <!-- ③ 로그인 -->
+  <div id="screen-login" class="screen">
+    <div class="logo">
+      <span class="logo-heart"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      <div class="logo-title">로그인</div>
+    </div>
+    <div class="card">
+      <button class="back-btn" onclick="showScreen('start')">← 돌아가기</button>
+      <div style="height:14px"></div>
+      <div class="section-title">다시 만났어요! 🎉</div>
+      <div class="section-sub">아이디와 비밀번호를 입력하세요</div>
+      <div class="input-group">
+        <input type="text" id="login-id" placeholder="아이디" maxlength="20" />
+        <div class="pw-wrap">
+          <input type="password" id="login-pw" placeholder="비밀번호" maxlength="30" />
+          <button type="button" class="pw-toggle" onclick="togglePw('login-pw',this)" tabindex="-1" aria-label="비밀번호 보기">
+            <span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          </button>
+        </div>
+        <div id="login-alert" class="alert"></div>
+        <button class="btn btn-primary" onclick="login()"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l2 2M13 10l2 2"/></svg></span>로그인</button>
+      </div>
+    </div>
+    <p class="link-text">계정이 없나요? <span onclick="showScreen('signup')">회원가입하기</span></p>
+  </div>
+
+  <!-- ④ 메인 -->
+  <div id="screen-main" class="screen">
+    <div class="logo">
+      <span class="logo-heart"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 21s-7.5-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2 4.5-9.5 9-9.5 9z"/></svg></span>
+      <div class="logo-title">LOVE INSIGHT</div>
+    </div>
+    <div id="user-badge" class="user-badge">
+      <div class="user-badge-icon">🧸</div>
+      <div>
+        <div class="user-badge-name" id="badge-name"></div>
+        <div class="user-badge-sub" id="badge-id"></div>
+      </div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card" onclick="startTest()">
+        <div class="menu-icon menu-icon-emoji" style="background:#D4527E"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <div class="menu-info">
+          <div class="menu-name">LOVE-TI 검사</div>
+          <div class="menu-desc">16문항으로 나의 사랑 유형을 알아봐요</div>
+        </div>
+        <div class="menu-arrow">›</div>
+      </div>
+      <div class="menu-card" onclick="showScreen('history')">
+        <div class="menu-icon menu-icon-emoji" style="background:#C04A70"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div class="menu-info">
+          <div class="menu-name">검사 기록</div>
+          <div class="menu-desc">이전에 받은 결과를 확인해요</div>
+        </div>
+        <div class="menu-arrow">›</div>
+      </div>
+      <div class="menu-card" onclick="showScreen('solution')">
+        <div class="menu-icon menu-icon-emoji" style="background:#E06888"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a6 6 0 0 0-4 10.5c.7.7 1 1.3 1 2.5h6c0-1.2.3-1.8 1-2.5A6 6 0 0 0 12 2z"/></svg></div>
+        <div class="menu-info">
+          <div class="menu-name">오늘의 해결책</div>
+          <div class="menu-desc">오늘의 연애 조언을 받아봐요</div>
+        </div>
+        <div class="menu-arrow">›</div>
+      </div>
+      <div class="divider"></div>
+      <button class="btn btn-outline" onclick="logout()">로그아웃</button>
+    </div>
+
+    <!-- 🏆 LOVE-TI 인기 순위 -->
+    <div class="card ranking-card">
+      <div class="ranking-header">
+        <span class="ranking-trophy"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0V4z"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3"/><path d="M9 20h6M12 16v4"/></svg></span>
+        <div class="ranking-title">LOVE-TI 인기 순위</div>
+      </div>
+      <div class="ranking-sub">이 웹에서 검사를 완료한 모든 사용자의 실시간 집계예요</div>
+      <div id="ranking-list" class="ranking-list"></div>
+    </div>
+  </div>
+
+  <!-- ⑤ LOVE-TI 검사 -->
+  <div id="screen-test" class="screen">
+    <div class="logo">
+      <span class="logo-heart" style="font-size:40px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 21s-7.5-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2 4.5-9.5 9-9.5 9z"/><path d="M9 12l2 2 4-4" stroke-width="1.6"/></svg></span>
+      <div class="logo-title">LOVE-TI 검사</div>
+    </div>
+    <div class="card">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+      <div class="progress-label" id="progress-label">1 / 16</div>
+      <div style="height:18px"></div>
+      <div class="question-num" id="question-num">Q1</div>
+      <div class="question-text" id="question-text"></div>
+      <button class="choice-btn" id="choice-1" onclick="selectChoice(0)"></button>
+      <button class="choice-btn" id="choice-2" onclick="selectChoice(1)"></button>
+      <div style="height:6px"></div>
+      <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" disabled>다음 →</button>
+    </div>
+    <button class="back-btn" style="justify-content:center" onclick="confirmQuit()"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></span>검사 그만하기</button>
+  </div>
+
+  <!-- 검사 그만하기 확인 모달 -->
+  <div id="quit-modal" style="
+    display:none; position:fixed; inset:0; z-index:999;
+    background:rgba(0,0,0,0.35); align-items:center; justify-content:center;
+  ">
+    <div style="
+      background:#fff; border-radius:24px; padding:32px 28px 24px;
+      max-width:320px; width:90%; box-shadow:0 8px 40px rgba(212,82,126,0.18);
+      text-align:center;
+    ">
+      <span style="font-size:38px;margin-bottom:12px;color:#F472B6;display:inline-block">⚠️</span>
+      <div style="font-size:18px;font-weight:700;color:#374151;margin-bottom:8px">정말 그만할까요?</div>
+      <div style="font-size:13px;color:#9CA3AF;margin-bottom:24px;line-height:1.6">
+        검사를 그만하면 지금까지의<br>결과가 저장되지 않아요.
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn btn-primary" onclick="doQuit()"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9z"/></svg></span>네, 그만할게요</button>
+        <button class="btn btn-outline" onclick="closeQuitModal()"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M9 14l-5-5 5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></span>계속 할게요</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 검사 기록 상세보기 모달 -->
+  <div id="history-detail-modal" onclick="if(event.target===this) closeHistoryDetail()" style="
+    display:none; position:fixed; inset:0; z-index:999;
+    background:rgba(0,0,0,0.35); align-items:center; justify-content:center;
+    padding:20px;
+  ">
+    <div style="
+      background:#fff; border-radius:24px; padding:28px 22px 22px;
+      max-width:380px; width:100%; max-height:85vh; overflow-y:auto;
+      box-shadow:0 8px 40px rgba(212,82,126,0.18);
+    ">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+        <div>
+          <div class="result-type" id="hist-modal-type" style="font-size:28px"></div>
+          <div class="result-nickname" id="hist-modal-nickname"></div>
+        </div>
+        <button onclick="closeHistoryDetail()" style="
+          background:none;border:none;font-size:20px;color:#9CA3AF;cursor:pointer;
+          padding:4px 8px;line-height:1;
+        "><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button>
+      </div>
+      <div style="font-size:12px;color:#9CA3AF;margin-bottom:14px" id="hist-modal-date"></div>
+      <span class="result-tag" id="hist-modal-keyword" style="margin-bottom:16px;display:inline-block"></span>
+      <div class="card" id="hist-modal-detail" style="margin-top:14px"></div>
+      <div class="card" id="hist-modal-compat" style="margin-top:14px"></div>
+      <!-- 검사 기록 화면으로 돌아가는 버튼 -->
+      <button class="btn btn-secondary" style="margin-top:16px" onclick="closeHistoryDetail()">← 검사 기록으로 돌아가기</button>
+    </div>
+  </div>
+
+  <!-- LOVE-TI 유형 설명 모달 -->
+  <div id="type-guide-modal" onclick="if(event.target===this) closeTypeGuide()" style="
+    display:none; position:fixed; inset:0; z-index:999;
+    background:rgba(0,0,0,0.35); align-items:center; justify-content:center;
+    padding:20px;
+  ">
+    <div style="
+      background:#fff; border-radius:24px; padding:26px 20px 22px;
+      max-width:400px; width:100%; max-height:88vh; overflow-y:auto;
+      box-shadow:0 8px 40px rgba(212,82,126,0.18);
+    ">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <div class="logo-title" style="font-size:20px">💕 LOVE-TI 유형 설명</div>
+        <button onclick="closeTypeGuide()" style="
+          background:none;border:none;font-size:20px;color:#9CA3AF;cursor:pointer;
+          padding:4px 8px;line-height:1;flex-shrink:0;
+        "><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></span></button>
+      </div>
+      <div id="type-guide-body"></div>
+      <button class="btn btn-secondary" style="margin-top:14px" onclick="closeTypeGuide()">닫기</button>
+    </div>
+  </div>
+
+  <!-- ⑥ 결과 -->
+  <div id="screen-result" class="screen">
+    <div class="logo">
+      <span class="logo-heart" style="font-size:40px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M4 20l5-14M9 6l1.5 1.5M14 4l1 2M19 9l-2 1"/><circle cx="6" cy="5" r="1"/><circle cx="18" cy="15" r="1"/><circle cx="13" cy="10" r="1"/></svg></span>
+      <div class="logo-title">검사 결과</div>
+    </div>
+    <div class="result-type-box">
+      <div class="result-type" id="result-type-text"></div>
+      <div class="result-nickname" id="result-nickname"></div>
+      <span class="result-tag" id="result-keyword"></span>
+    </div>
+    <div class="card" id="result-detail"></div>
+    <div class="card" id="result-compat"></div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button class="btn btn-primary" onclick="startTest()">다시 검사하기</button>
+      <button class="btn btn-outline" onclick="openTypeGuide()">📖 LOVE-TI 유형 설명</button>
+      <button class="btn btn-secondary" onclick="showScreen('main')">메인으로</button>
+    </div>
+  </div>
+
+  <!-- ⑦ 검사 기록 -->
+  <div id="screen-history" class="screen">
+    <div class="logo">
+      <span class="logo-heart" style="font-size:40px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <div class="logo-title">검사 기록</div>
+    </div>
+    <button class="back-btn" style="padding:0 4px" onclick="showScreen('main')">← 메인으로</button>
+    <div id="history-list"></div>
+  </div>
+
+  <!-- ⑧ 오늘의 해결책 -->
+  <div id="screen-solution" class="screen">
+    <div class="logo">
+      <span class="logo-heart" style="font-size:40px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a6 6 0 0 0-4 10.5c.7.7 1 1.3 1 2.5h6c0-1.2.3-1.8 1-2.5A6 6 0 0 0 12 2z"/></svg></span>
+      <div class="logo-title">오늘의 해결책</div>
+    </div>
+    <!-- 확인 카드 -->
+    <div class="card" id="solution-ask-card">
+      <div class="solution-ask">
+        <span class="solution-ask-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div class="solution-ask-text">오늘의 해결책을<br>보시겠어요?</div>
+        <div class="solution-ask-sub">오늘 당신에게 딱 맞는 연애 조언을 드릴게요</div>
+        <div class="solution-btn-row">
+          <button class="btn btn-primary" onclick="revealSolution()"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>네! 보여줘요</button>
+          <button class="btn btn-outline" onclick="showScreen('main')">괜찮아요</button>
+        </div>
+      </div>
+    </div>
+    <!-- 결과 카드 (처음엔 숨김) -->
+    <div class="card" id="solution-result-card" style="display:none">
+      <div class="solution-reveal">
+        <span class="solution-reveal-icon" id="solution-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a6 6 0 0 0-4 10.5c.7.7 1 1.3 1 2.5h6c0-1.2.3-1.8 1-2.5A6 6 0 0 0 12 2z"/></svg></span>
+        <div class="solution-reveal-text" id="solution-text"></div>
+      </div>
+      <div style="height:16px"></div>
+      <button class="btn btn-secondary" onclick="anotherSolution()"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M20 11A8 8 0 0 0 6.3 6.3L4 8.6"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 13.7 4.7L20 15.4"/><path d="M20 20v-5h-5"/></svg></span>다른 조언 받기</button>
+    </div>
+    <button class="back-btn" style="justify-content:center" onclick="showScreen('main')">← 메인으로</button>
+  </div>
+
+</div>
+
+<script>
+/* ======================================================
+   LOVE INSIGHT — JavaScript
+   모든 데이터는 localStorage 저장
+   ====================================================== */
+
+// ── 유형 전체 데이터 (16가지) ────────────────────────────────────────────
+
+const TYPE_MAP = {
+  LOVE: {
+    name: "직진 로맨티스트",
+    keyword: '<span class="kw-badge" style="background:#D4527E"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 2c3 1 5 4 5 8 0 3-1 5-2 6l-3 3-3-3c-1-1-2-3-2-6 0-4 2-7 5-8z"/><path d="M9 16l-3 1 1-3M15 16l3 1-1-3"/></svg></span></span> 용감한 고백파',
+    desc: "좋아하는 감정이 생기면 숨기지 못하고 바로 행동으로 옮기는 타입이에요. 설레는 감정을 있는 그대로 표현하며, 상대방이 먼저 눈치챌 정도로 티가 납니다. 연애에서 안정감보다는 설레고 특별한 순간을 더 소중히 여기고, 감정 표현에 있어서는 누구보다 솔직하고 당당해요. 말 한마디도 진심을 담아 전달하는 것이 이 유형의 가장 큰 매력입니다.",
+    pros: "용기 있고 솔직해서 상대방이 감정을 명확하게 알 수 있어요. 먼저 다가가는 행동력 덕분에 기회를 놓치는 일이 거의 없고, 연애 초반부터 강렬한 인상을 남깁니다.",
+    cons: "감정이 너무 빨리 깊어져 상대방이 부담을 느낄 수 있어요. 설레는 감정에 집중하다 보면 상대의 속도를 고려하지 못하는 경우도 있습니다.",
+    tip: "상대방의 속도도 함께 고려해 보세요. 여유를 가지고 천천히 다가가면 더 깊고 안정적인 관계를 만들 수 있어요. 설레는 감정은 유지하되, 상대가 편안함을 느끼도록 배려해보세요.",
+    good: "FBVR",
+    bad:  "LOSE",
+  },
+  LOVR: {
+    name: "조용한 설렘파",
+    keyword: '<span class="kw-badge" style="background:#C8607A"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M20 4S10 6 6 12s-2 9-2 9 5-1 9-5 7-12 7-12z"/><path d="M8 16l8-8"/></svg></span></span> 말없이 깊어지는 타입',
+    desc: "감정은 누구보다 가득하지만 말보다는 행동과 눈빛으로 마음을 전하는 유형이에요. 상대방을 세심하게 관찰하고 작은 것도 기억하며, 자신의 감정을 충분히 느낀 후에야 천천히 다가갑니다. 설레는 순간과 오래가는 관계 둘 다 소중하게 여기는 균형 잡힌 성향이에요.",
+    pros: "배려심이 깊고 상대방을 세심하게 챙겨요. 한번 마음을 열면 진심으로 대하고, 말 대신 행동으로 사랑을 표현하는 진정성이 있습니다.",
+    cons: "표현이 적어 상대방이 마음을 확인하기 어려울 수 있어요. 감정을 쌓아두다 보면 오해가 생기거나 타이밍을 놓칠 수 있습니다.",
+    tip: "작은 한마디라도 먼저 표현해 보세요. 상대방도 당신의 마음이 궁금할 거예요. 행동으로 보여주는 것도 좋지만, 말로 함께 전달하면 더 확실하게 전해집니다.",
+    good: "FOSE",
+    bad:  "FBSE",
+  },
+  LOSE: {
+    name: "열정 고백러",
+    keyword: '<span class="kw-badge" style="background:#E05878"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 2s5 4 5 9a5 5 0 1 1-10 0c0-1 .3-2 1-3 .2 1 .8 1.5 1.5 1.5C9 7 11 4 12 2z"/></svg></span></span> 에너지 넘치는 연애왕',
+    desc: "감정이 생기면 참지 못하고 특별한 이벤트와 고백으로 설레는 순간을 만들어내는 유형이에요. 새로운 감정과 짜릿한 경험을 즐기며, 상대방을 세상에서 가장 특별한 사람처럼 느끼게 해주는 능력이 탁월합니다. 주변 사람들에게도 연애 이야기를 털어놓으며 공감을 나누는 것을 즐겨요.",
+    pros: "에너지 넘치고 열정적이라 상대방이 항상 특별하게 느껴져요. 즉흥적인 이벤트와 감정 표현으로 연애가 매일 설레게 됩니다.",
+    cons: "감정 기복이 크거나 너무 빠른 진행으로 상대방이 버거워할 수 있어요. 처음의 열정이 식으면 관계가 흔들릴 수 있습니다.",
+    tip: "일상 속 작은 행복도 충분히 소중해요. 큰 이벤트만큼 함께하는 평범한 순간을 소중히 여겨보세요.",
+    good: "FBVR",
+    bad:  "LOVE",
+  },
+  LOSR: {
+    name: "설렘 추구형",
+    keyword: '<span class="kw-badge" style="background:#D4527E"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7L5.5 5.5M18.5 18.5 17 17M7 17l-1.5 1.5M18.5 5.5 17 7"/><circle cx="12" cy="12" r="2.3"/></svg></span></span> 두근두근 감성파',
+    desc: "새롭고 설레는 감정을 사랑하며 행동력도 있지만, 깊은 감정 표현은 조심스러운 유형이에요. 특별하고 즐거운 순간을 함께 만드는 것을 좋아하고, 상대방에게 먼저 다가가는 것도 두려워하지 않아요. 다만 내면의 진짜 감정을 꺼내 보여주기까지는 시간이 필요합니다.",
+    pros: "긍정적이고 활기차서 함께 있으면 즐거워요. 새로운 경험과 설레는 순간을 만드는 능력이 탁월합니다.",
+    cons: "관계가 깊어질수록 감정 표현이 어색해질 수 있어요. 진지한 대화보다 가벼운 분위기를 선호해 오해가 생기기도 합니다.",
+    tip: "신뢰가 쌓이면 감정을 조금씩 꺼내 보세요. 깊이 있는 대화가 관계를 더욱 단단하게 만들어줍니다.",
+    good: "FOVE",
+    bad:  "FBVR",
+  },
+  FBSE: {
+    name: "신중한 감성파",
+    keyword: '<span class="kw-badge" style="background:#9B5080"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></span></span> 내면이 깊은 관찰자',
+    desc: "겉으로는 조용하지만 내면에 감수성이 넘치는 유형이에요. 상대방의 말 한마디를 오래 기억하고, 감정을 충분히 내면에서 키운 뒤에야 행동합니다. 개방적으로 이야기하는 편은 아니지만, 설레는 감정은 충분히 느끼고 있어요. 자신만의 속도로 천천히 관계를 쌓아가는 스타일입니다.",
+    pros: "감수성이 깊고 상대방을 진심으로 이해해요. 쉽게 마음을 열지 않는 만큼 한번 신뢰가 쌓이면 매우 진지한 관계가 됩니다.",
+    cons: "표현이 거의 없어 상대방이 답답함을 느낄 수 있어요. 생각을 말로 꺼내지 않아 오해가 쌓일 수 있습니다.",
+    tip: "한 마디라도 솔직하게 말해보세요. 표현하지 않으면 상대방은 절대 알 수 없어요.",
+    good: "LOVE",
+    bad:  "LOVR",
+  },
+  FBSR: {
+    name: "깊은 마음의 소유자",
+    keyword: '<span class="kw-badge" style="background:#A85878"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span></span> 진중하고 조용한 타입',
+    desc: "좋아하는 사람이 생길수록 오히려 더 조심스러워지는 유형이에요. 감정을 혼자 간직하며 상대방을 오래 지켜보고 충분히 확인한 후에야 마음을 열어요. 상대의 이야기를 열심히 듣고 기억하는 능력이 뛰어나며, 한번 좋아하면 쉽게 변하지 않는 깊은 마음을 가지고 있습니다.",
+    pros: "진심이 깊고 오래가며, 한번 맺은 관계를 끝까지 소중히 여겨요. 상대방의 이야기를 잘 들어주고 배려심이 넘칩니다.",
+    cons: "생각이 너무 많아 행동을 미루다 기회를 놓칠 수 있어요. 감정을 표현하지 않아 상대방이 마음을 알아채기 어렵습니다.",
+    tip: "작은 표현부터 시작해 보세요. 상대방도 당신의 진심을 알고 싶어 합니다. 완벽한 타이밍을 기다리기보다 지금 바로 작은 행동을 해보세요.",
+    good: "LOVE",
+    bad:  "LOSE",
+  },
+  FBVE: {
+    name: "진지한 연애주의자",
+    keyword: '<span class="kw-badge" style="background:#B04870"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M6 9h12l-6 12L6 9z"/><path d="M3 9l3-5h12l3 5"/></svg></span></span> 믿음을 최우선으로',
+    desc: "연애에서 설렘보다 안정감과 믿음을 가장 중요하게 생각하는 유형이에요. 감정을 많이 표현하지는 않지만 상대방에게 진심을 담아 대하고, 가치관이 잘 맞는 사람과 오래가는 관계를 원합니다. 혼자 감정을 간직하는 편이지만 신뢰가 쌓이면 충분히 따뜻한 모습을 보여줘요.",
+    pros: "진실하고 책임감 있는 파트너가 돼요. 관계에서 믿음을 쌓아가는 것을 즐기며 상대방에게 안정감을 줍니다.",
+    cons: "너무 진지해서 연애 초반의 설레는 단계를 건너뛰는 경향이 있어요. 감정 표현이 적어 상대방이 애정을 확인하기 어려울 수 있어요.",
+    tip: "처음엔 가볍고 즐겁게 시작해도 괜찮아요. 진지함 속에 가끔 설레는 순간을 더해보면 관계가 더 풍성해집니다.",
+    good: "LOSR",
+    bad:  "FOSE",
+  },
+  FBVR: {
+    name: "믿음 중심형",
+    keyword: '<span class="kw-badge" style="background:#C05070"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9z"/></svg></span></span> 안정감 넘치는 파트너',
+    desc: "안정적이고 신뢰를 기반으로 하는 관계를 추구하는 유형이에요. 감정을 말로 표현하기보다 행동으로 보여주며, 상대방이 편안하게 기댈 수 있는 든든한 존재가 됩니다. 혼자 감정을 간직하는 편이고 설레는 순간보다는 함께하는 일상이 더 행복하다고 느끼는 스타일이에요.",
+    pros: "믿음직스럽고 오래 함께할 수 있는 파트너예요. 상대방에게 안정감과 신뢰를 주며, 묵묵히 곁에 있어주는 힘이 있습니다.",
+    cons: "감정 표현이 적어 상대방이 사랑받고 있는지 확신하지 못할 수 있어요. 변화나 새로운 자극에 소극적인 경향이 있습니다.",
+    tip: "감정을 행동으로만 보여주지 말고 말로도 표현해 주세요. '오늘도 고마워'한마디가 관계를 따뜻하게 만들어요.",
+    good: "LOSE",
+    bad:  "LOSR",
+  },
+  FOSE: {
+    name: "따뜻한 이야기꾼",
+    keyword: '<span class="kw-badge" style="background:#E06080"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg></span></span> 솔직하고 공감력 만렙',
+    desc: "감정을 솔직하게 나누는 것을 좋아하고 상대방과의 대화를 통해 관계가 깊어진다고 믿는 유형이에요. 좋아하는 사람이 생기면 친구들에게 먼저 이야기하고, 설레는 감정을 함께 나누는 것도 즐겨요. 상대방의 감정을 잘 읽고 공감해주며, 솔직한 표현으로 관계를 이끌어가는 타입입니다.",
+    pros: "공감 능력이 뛰어나고 솔직한 소통으로 깊은 신뢰를 얻어요. 대화를 통해 관계를 풍성하게 만들고 상대방이 편안하게 속마음을 털어놓을 수 있어요.",
+    cons: "너무 많은 감정을 나눠 상대방이 부담을 느낄 수 있어요. 감정 표현이 지나칠 경우 경계가 흐려지기도 합니다.",
+    tip: "상대방의 페이스를 존중하며 조금씩 나눠가세요. 솔직함도 때와 장소를 가리면 더욱 빛납니다.",
+    good: "LOVR",
+    bad:  "FBVE",
+  },
+  FOSR: {
+    name: "공감형 관찰자",
+    keyword: '<span class="kw-badge" style="background:#C85878"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M8 13a4 4 0 0 1 4-4 3 3 0 0 1 3 3c0 2-2 2-2 4a2 2 0 0 0 2 2"/><path d="M8 13c0 4 2 7 5 7a4 4 0 0 0 4-4"/></svg></span></span> 들어주는 능력 최고',
+    desc: "상대방의 이야기를 열심히 듣고 공감해주지만, 정작 자신의 감정은 조심스럽게 표현하는 유형이에요. 설레는 감정을 느끼지만 솔직하게 털어놓기보다는 혼자 간직하는 편이고, 상대방을 편안하게 만들어주는 것을 가장 잘합니다.",
+    pros: "들어주는 능력이 탁월해 상대방이 항상 편안함을 느껴요. 공감 능력이 뛰어나고 상대방 입장에서 생각하는 배려심이 있습니다.",
+    cons: "정작 자신의 필요와 감정을 표현하지 못해 관계가 일방적이 될 수 있어요. 자신의 감정을 억누르다 지칠 수 있습니다.",
+    tip: "나의 감정도 충분히 소중해요. 상대방에게 기대고 표현하는 것이 관계를 더욱 건강하게 만들어요.",
+    good: "LOVE",
+    bad:  "FBSR",
+  },
+  FOVE: {
+    name: "안정 추구 표현형",
+    keyword: '<span class="kw-badge" style="background:#D4527E"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9h9z"/></svg></span></span> 균형 잡힌 이상형',
+    desc: "관계에서 안정감을 원하면서도 감정 표현을 적극적으로 하는 균형 잡힌 유형이에요. 이야기도 잘 나누고 설레는 감정도 솔직하게 표현하며, 오래 함께할 수 있는 가치관이 맞는 사람을 원합니다. 많은 유형 중에서 연애 균형이 가장 잡혀있는 편이에요.",
+    pros: "안정적이면서도 애정 표현이 풍부해 많은 사람들이 이상형으로 꼽는 유형이에요. 상대방에게 안정감과 설렘을 동시에 줄 수 있습니다.",
+    cons: "안정을 너무 원하다 보면 새로운 변화를 두려워할 수 있어요. 완벽한 관계를 기대하다가 현실에 실망하기도 합니다.",
+    tip: "작은 변화도 성장의 기회임을 기억하세요. 완벽하지 않아도 함께 만들어가는 과정이 가장 아름다워요.",
+    good: "LOSR",
+    bad:  "FBSR",
+  },
+  FOVR: {
+    name: "고요한 내면형",
+    keyword: '<span class="kw-badge" style="background:#A06878"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M5 21c8 0 14-6 14-14V5h-2C9 5 5 11 5 19v2z"/></svg></span></span> 말보다 행동으로',
+    desc: "감정을 깊이 느끼지만 표현보다는 행동으로 보여주는 유형이에요. 상대방의 이야기를 잘 들어주고 안정적인 관계를 원하지만, 감정을 직접 말로 꺼내는 건 쑥스럽습니다. 함께하는 일상 속에서 작은 배려로 사랑을 전하는 스타일이에요.",
+    pros: "실질적인 배려와 행동으로 상대방을 감동시켜요. 안정적이고 믿음직스러운 파트너입니다.",
+    cons: "말로 표현하지 않아 상대방이 오해하거나 서운함을 느낄 수 있어요.",
+    tip: "행동과 함께 말로도 표현해 주세요. '좋아해'한마디가 천 번의 행동보다 마음에 더 크게 남을 수 있어요.",
+    good: "FOSE",
+    bad:  "LOSE",
+  },
+  LOBSE: {
+    name: "자유로운 로맨티스트",
+    keyword: '<span class="kw-badge" style="background:#D45888"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 9v10"/><path d="M12 9c0-3 2-6 5-6s4 3 2 6-5 3-7 0"/><path d="M12 9c0-3-2-6-5-6S3 6 5 9s5 3 7 0"/></svg></span></span> 자유롭고 설레는 영혼',
+    desc: "설레고 자유로운 사랑을 꿈꾸는 유형이에요. 주변 사람들과 감정을 나누는 것을 좋아하고 새로운 경험과 특별한 이벤트로 상대방을 행복하게 만드는 것을 즐겨요. 감정 표현도 적극적이고 솔직해서 연애 초반에 강한 인상을 남깁니다.",
+    pros: "매력적이고 활기차서 주변에 긍정 에너지를 전달해요. 설레는 순간을 자주 만들어내는 능력이 탁월합니다.",
+    cons: "자유를 중시하다 보면 관계의 깊이가 얕아질 수 있어요. 새로운 자극에 쉽게 흥미를 잃는 경향이 있습니다.",
+    tip: "깊이 있는 관계도 충분히 아름다울 수 있어요. 설레는 감정이 안정감으로 바뀌어가는 과정을 즐겨보세요.",
+    good: "FBVR",
+    bad:  "FBSE",
+  },
+  LOBSR: {
+    name: "설레는 현실주의자",
+    keyword: '<span class="kw-badge" style="background:#B05070"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 3v18M5 7l-3 6a3 3 0 0 0 6 0l-3-6zM19 7l-3 6a3 3 0 0 0 6 0l-3-6zM5 7h14M8 21h8"/></svg></span></span> 감성과 이성의 균형',
+    desc: "설레는 감정을 즐기면서도 현실적인 판단을 놓치지 않는 균형 잡힌 유형이에요. 주변에 이야기하기보다는 혼자 감정을 정리하며, 즐겁고 설레는 연애를 원하지만 감정 표현은 신중한 편입니다. 행동하기 전에 충분히 상황을 파악하고 움직이는 타입이에요.",
+    pros: "감정과 이성을 균형 있게 조율해서 판단력이 뛰어나요. 충동적인 실수를 잘 하지 않고 안정적으로 관계를 이끌어가요.",
+    cons: "너무 현실적이어서 낭만적인 순간을 놓치거나 감정 표현이 부족해 보일 수 있어요.",
+    tip: "가끔은 현실을 잊고 감정에 솔직하게 빠져보세요. 계획하지 않은 순간이 가장 아름다운 추억이 되기도 해요.",
+    good: "FOVE",
+    bad:  "LOVE",
+  },
+  LOBVE: {
+    name: "든든한 지원군",
+    keyword: '<span class="kw-badge" style="background:#985870"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3z"/></svg></span></span> 말없이 옆을 지키는 타입',
+    desc: "상대방을 묵묵히 지켜보고 안정감 있게 곁에 있어주는 유형이에요. 감정을 혼자 간직하는 편이고 설레는 감정보다는 함께하는 시간과 신뢰를 중요하게 생각해요. 행동과 배려로 마음을 표현하며, 오래도록 함께할 수 있는 파트너를 원합니다.",
+    pros: "든든하고 신뢰할 수 있어 상대방이 큰 안정감을 느껴요. 쉽게 지치지 않고 꾸준히 관계를 유지하는 힘이 있습니다.",
+    cons: "감정 표현이 거의 없어 상대방이 사랑받는 느낌을 받기 어려울 수 있어요. 먼저 표현하거나 변화를 주는 것이 서툽니다.",
+    tip: "작은 이벤트 하나, 따뜻한 말 한마디를 먼저 시도해 보세요. 당신의 진심을 상대방도 꼭 알고 싶어 한답니다.",
+    good: "FOSE",
+    bad:  "LOSE",
+  },
+  LOBVR: {
+    name: "과묵한 수호자",
+    keyword: '<span class="kw-badge" style="background:#7A4868"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg></span></span> 조용하지만 깊은 마음',
+    desc: "말이 없고 표현이 적지만 한번 마음을 열면 온 힘을 다해 상대방을 지키는 유형이에요. 감정을 드러내거나 이야기하는 것을 불편하게 느끼며, 설레는 감정보다는 안정적이고 믿음 있는 관계를 원합니다. 짧은 말 한마디에도 진심이 담겨있어요.",
+    pros: "깊은 신뢰와 안정감을 주는 파트너예요. 한번 마음을 정하면 흔들리지 않는 단단한 사람입니다.",
+    cons: "표현이 거의 없어 상대방이 관계에 확신을 갖기 어려울 수 있어요. 오해가 생겨도 먼저 해결하려 하지 않는 경향이 있습니다.",
+    tip: "감정을 표현하는 것이 약함이 아니에요. 작은 표현이 쌓여 관계가 더 깊어진답니다.",
+    good: "FOSE",
+    bad:  "LOSE",
+  },
+};
+
+// fallback
+function getTypeInfo(code) {
+  if (TYPE_MAP[code]) return TYPE_MAP[code];
+  // 부분 매칭
+  const keys = Object.keys(TYPE_MAP);
+  for (const k of keys) {
+    if (k.startsWith(code.slice(0,2))) return TYPE_MAP[k];
+  }
+  return {
+    name: "특별한 연애 스타일",
+    keyword: '<span class="kw-badge" style="background:#D4527E"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4.5 4 1 6L12 16l-4.5 3 1-6L4 9l5.5-.5L12 3z"/></svg></span></span> 나만의 사랑 방식',
+    desc: "독특하고 개성 넘치는 나만의 연애 방식을 가진 유형이에요. 상황에 따라 유연하게 감정을 조절할 수 있어요.",
+    pros: "다양한 상황에 잘 적응하며 상대방을 편하게 해줘요.",
+    cons: "일관성이 부족해 보일 때가 있어요.",
+    tip: "자신의 감정에 좀 더 솔직해져 보세요.",
+    good: "FOVE",
+    bad: "FBSR",
+  };
+}
+
+// ── 검사 문항 ─────────────────────────────────────────────────────────────
+
+const QUESTIONS = [
+  { text: "좋아하는 사람이 생기면?",               a: "먼저 다가간다 🏃",          b: "기다린다 🌸",           scoreA:"L", scoreB:"F" },
+  { text: "관심 있는 사람과 눈이 마주쳤다.",        a: "먼저 인사한다 👋",           b: "눈을 피한다 🙈",         scoreA:"L", scoreB:"F" },
+  { text: "좋아하는 사람에게 연락할 기회가 생겼다.", a: "바로 연락한다 📱",           b: "한참 고민한다 🤔",       scoreA:"L", scoreB:"F" },
+  { text: "마음을 전해야 한다면?",                  a: "직접 말한다 💬",             b: "눈치채길 바란다 🫣",     scoreA:"L", scoreB:"F" },
+  { text: "좋아하는 사람이 생기면 주변에?",         a: "친구들에게 바로 이야기한다 🗣️", b: "혼자 간직한다 🤫",   scoreA:"O", scoreB:"B" },
+  { text: "친구가 연애 고민을 물어본다면?",          a: "감정을 솔직하게 말한다 😊",  b: "필요한 말만 한다 🤐",   scoreA:"O", scoreB:"B" },
+  { text: "상대방이 고민을 털어놓았다.",             a: "내 감정도 이야기한다 💭",    b: "상대 이야기를 더 듣는다 👂", scoreA:"O", scoreB:"B" },
+  { text: "좋아하는 사람과 대화할 때?",             a: "내 이야기를 많이 한다 📢",   b: "상대 이야기를 더 듣는다 🎧", scoreA:"O", scoreB:"B" },
+  { text: "연애에서 더 중요한 것은?",               a: "믿음과 안정감 🏡",           b: "설렘과 재미 🎢",         scoreA:"V", scoreB:"S" },
+  { text: "데이트를 한다면?",                       a: "편안한 카페에서 대화 ☕",    b: "특별한 장소에서 추억 🎆", scoreA:"V", scoreB:"S" },
+  { text: "이상형을 고를 때?",                      a: "성격과 가치관 ❤️",           b: "매력과 끌림 ✨",          scoreA:"V", scoreB:"S" },
+  { text: "연애를 시작한다면?",                     a: "오래가는 관계 🌳",           b: "즐겁고 설레는 관계 🎠",  scoreA:"V", scoreB:"S" },
+  { text: "좋아하는 사람이 생기면 티가?",           a: "많이 난다 🌟",               b: "거의 안 난다 🍃",         scoreA:"E", scoreB:"R" },
+  { text: "고마운 마음이 들면?",                    a: "바로 표현한다 🥰",           b: "마음속으로 생각한다 💙", scoreA:"E", scoreB:"R" },
+  { text: "서운한 일이 생기면?",                    a: "솔직하게 말한다 🗣️",         b: "혼자 생각한다 🌙",       scoreA:"E", scoreB:"R" },
+  { text: "좋아하는 사람 앞에서?",                  a: "감정을 마음껏 표현한다 💕",  b: "감정을 꾹 숨긴다 🫙",   scoreA:"E", scoreB:"R" },
+];
+
+// ── 검사 기록 상세보기 ───────────────────────────────────────────────────
+
+function showHistoryDetail(type, date) {
+  const info = getTypeInfo(type);
+  document.getElementById("hist-modal-type").textContent     = type;
+  document.getElementById("hist-modal-nickname").textContent = info.name;
+  document.getElementById("hist-modal-date").textContent     = date;
+  document.getElementById("hist-modal-keyword").innerHTML  = info.keyword;
+  document.getElementById("hist-modal-detail").innerHTML = buildResultDetailHTML(type);
+  document.getElementById("hist-modal-compat").innerHTML  = buildResultCompatHTML(type);
+  document.getElementById("history-detail-modal").style.display = "flex";
+}
+
+function closeHistoryDetail() {
+  document.getElementById("history-detail-modal").style.display = "none";
+}
+
+// ── 오늘의 해결책 ─────────────────────────────────────────────────────────
+
+const SOLUTIONS = [
+  { icon:"⏳", text:"조금 더 시간을 가져보세요.\n서두르지 않아도 괜찮아요." },
+  { icon:"💬", text:"솔직한 대화를 시도해 보세요.\n말이 가장 강력한 도구예요." },
+  { icon:"🤝", text:"상대의 입장을 먼저 생각해 보세요.\n공감이 관계를 바꿉니다." },
+  { icon:"🌱", text:"너무 서두르지 마세요.\n좋은 관계는 천천히 익어가요." },
+  { icon:"🪞", text:"자신의 마음을 다시 확인해 보세요.\n내 감정이 먼저예요." },
+  { icon:"🌸", text:"가벼운 관심 표현부터 시작해 봐요.\n작은 것이 큰 차이를 만들어요." },
+  { icon:"👫", text:"먼저 친구로 가까워져 보세요.\n우정이 사랑의 가장 좋은 기초예요." },
+  { icon:"👀", text:"상대에게 작은 신호를 보내 보세요.\n눈빛 하나로도 충분해요." },
+  { icon:"💌", text:"진심을 담아 표현해 보세요.\n진심은 반드시 전달돼요." },
+  { icon:"🚀", text:"용기 있는 한 걸음을 내디뎌 보세요.\n후회보다 시도가 훨씬 낫습니다." },
+  { icon:"🎈", text:"지금 이 순간을 소중히 여기세요.\n지나고 나면 이 설렘이 그리울 거예요." },
+];
+
+// ── 상태 변수 ─────────────────────────────────────────────────────────────
+
+let currentUser  = null;
+let testAnswers  = [];
+let currentQ     = 0;
+let selectedChoice = -1;
+let solutionShown = false;
+let currentResultCode = null; // 결과 화면에 표시 중인 LOVE-TI 코드 (유형 설명 모달용)
+
+// ── localStorage 유틸 ────────────────────────────────────────────────────
+
+function loadUsers()       { return JSON.parse(localStorage.getItem("li_users") || "{}"); }
+function saveUsers(u)      { localStorage.setItem("li_users", JSON.stringify(u)); }
+function saveSession(uid)  { localStorage.setItem("li_session", uid); }
+function clearSession()    { localStorage.removeItem("li_session"); }
+function restoreSession()  {
+  const uid = localStorage.getItem("li_session");
+  if (!uid) return false;
+  const users = loadUsers();
+  if (!users[uid]) { clearSession(); return false; }
+  currentUser = uid;
+  return true;
+}
+
+// ── 화면 전환 ─────────────────────────────────────────────────────────────
+
+function showScreen(name) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("screen-" + name).classList.add("active");
+  if (name === "main")     renderMain();
+  if (name === "history")  renderHistory();
+  if (name === "solution") initSolution();
+}
+
+// ── 회원가입 ─────────────────────────────────────────────────────────────
+
+function signup() {
+  const name = document.getElementById("signup-name").value.trim();
+  const uid  = document.getElementById("signup-id").value.trim();
+  const pw   = document.getElementById("signup-pw").value;
+  if (!name || !uid || !pw) { showAlert("signup-alert","모든 항목을 입력해 주세요!","error"); return; }
+  const users = loadUsers();
+  if (users[uid]) { showAlert("signup-alert","이미 사용 중인 아이디예요!","error"); return; }
+  users[uid] = { name, password: pw, history: [] };
+  saveUsers(users);
+  showAlert("signup-alert","회원가입 완료! 로그인해 주세요 💕","success");
+  setTimeout(() => {
+    ["signup-name","signup-id","signup-pw"].forEach(id => document.getElementById(id).value = "");
+    showScreen("login");
+  }, 1000);
+}
+
+// ── 로그인 ───────────────────────────────────────────────────────────────
+
+function login() {
+  const uid = document.getElementById("login-id").value.trim();
+  const pw  = document.getElementById("login-pw").value;
+  if (!uid || !pw) { showAlert("login-alert","아이디와 비밀번호를 입력해 주세요!","error"); return; }
+  const users = loadUsers();
+  if (!users[uid] || users[uid].password !== pw) { showAlert("login-alert","아이디 또는 비밀번호가 틀렸어요!","error"); return; }
+  currentUser = uid;
+  saveSession(uid);
+  ["login-id","login-pw"].forEach(id => document.getElementById(id).value = "");
+  showScreen("main");
+}
+
+// ── 로그아웃 ─────────────────────────────────────────────────────────────
+
+function logout() {
+  currentUser = null;
+  clearSession();
+  showScreen("start");
+}
+
+// ── 메인 렌더 ────────────────────────────────────────────────────────────
+
+function renderMain() {
+  if (!currentUser) { showScreen("start"); return; }
+  const user = loadUsers()[currentUser];
+  document.getElementById("badge-name").textContent = user.name + " 님";
+  document.getElementById("badge-id").textContent   = "@" + currentUser;
+  renderRanking(); // async, 자동으로 처리됨
+}
+
+// ── LOVE-TI 인기 순위 (전체 사용자 글로벌 집계 — Shared Storage) ──────────
+
+// 글로벌 순위 카운트를 shared storage에서 읽어옴
+async function getGlobalRankingCounts() {
+  try {
+    const result = await window.storage.get("global_ranking", true);
+    if (result && result.value) return JSON.parse(result.value);
+  } catch (e) {}
+  return {};
+}
+
+// 새 결과를 글로벌 순위에 반영
+async function addToGlobalRanking(typeCode) {
+  let counts = {};
+  try {
+    const result = await window.storage.get("global_ranking", true);
+    if (result && result.value) counts = JSON.parse(result.value);
+  } catch (e) {}
+  counts[typeCode] = (counts[typeCode] || 0) + 1;
+  try {
+    await window.storage.set("global_ranking", JSON.stringify(counts), true);
+  } catch (e) {}
+  return counts;
+}
+
+function renderRankingFromCounts(counts) {
+  const el = document.getElementById("ranking-list");
+  if (!el) return;
+  const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+
+  if (entries.length === 0) {
+    el.innerHTML = `<div class="ranking-empty">아직 집계된 결과가 없어요!<br>가장 먼저 LOVE-TI 검사를 완료해 보세요 💕</div>`;
+    return;
+  }
+
+  const max = entries[0][1];
+  el.innerHTML = entries.map(([type, count], idx) => {
+    const pct   = Math.max(4, Math.round((count / max) * 100));
+    const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : (idx + 1) + "위";
+    return `
+      <div class="ranking-row">
+        <div class="ranking-rank">${medal}</div>
+        <div class="ranking-type-label">${type}</div>
+        <div class="ranking-bar-wrap">
+          <div class="ranking-bar-fill" data-pct="${pct}"></div>
+        </div>
+        <div class="ranking-count">${count}명</div>
+      </div>`;
+  }).join("");
+
+  // 막대 애니메이션
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      el.querySelectorAll(".ranking-bar-fill").forEach(bar => {
+        bar.style.width = bar.dataset.pct + "%";
+      });
+    });
+  });
+}
+
+async function renderRanking() {
+  const el = document.getElementById("ranking-list");
+  if (!el) return;
+  el.innerHTML = `<div class="ranking-empty" style="padding:14px 0">⏳ 순위를 불러오는 중...</div>`;
+  const counts = await getGlobalRankingCounts();
+  renderRankingFromCounts(counts);
+}
+
+// ── 실시간 동기화 ─────────────────────────────────────────────────────────
+let _rankingChannel = null;
+function initRankingSync() {
+  if (typeof BroadcastChannel !== "undefined") {
+    _rankingChannel = new BroadcastChannel("loveti_ranking");
+    _rankingChannel.onmessage = () => {
+      if (document.getElementById("ranking-list")) renderRanking();
+    };
+  }
+  // 10초마다 폴링 (다른 기기/사용자 결과 실시간 반영)
+  setInterval(() => {
+    if (document.getElementById("ranking-list")) renderRanking();
+  }, 10000);
+}
+
+// 검사 완료 시 글로벌 순위 업데이트 + 다른 탭 알림
+async function broadcastRankingUpdate(typeCode) {
+  await addToGlobalRanking(typeCode);
+  if (_rankingChannel) _rankingChannel.postMessage("update");
+}
+
+// ── 비밀번호 보기/숨기기 ─────────────────────────────────────────────────
+
+function togglePw(inputId, btn) {
+  const input = document.getElementById(inputId);
+  const icon  = btn.querySelector("span");
+  if (input.type === "password") {
+    input.type = "text";
+    icon.textContent = "🙈";
+    btn.setAttribute("aria-label", "비밀번호 숨기기");
+  } else {
+    input.type = "password";
+    icon.textContent = "👁️";
+    btn.setAttribute("aria-label", "비밀번호 보기");
+  }
+}
+
+// ── 웰컴 시작 (세션 있으면 메인으로, 없으면 로그인 화면으로) ────────────
+
+function welcomeStart() {
+  if (restoreSession()) {
+    showScreen("main");
+  } else {
+    showScreen("start");
+  }
+}
+
+// ── 검사 시작 ────────────────────────────────────────────────────────────
+
+function startTest() {
+  testAnswers = []; currentQ = 0; selectedChoice = -1;
+  showScreen("test");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentQ];
+  const total = QUESTIONS.length;
+  document.getElementById("progress-fill").style.width = (currentQ / total * 100) + "%";
+  document.getElementById("progress-label").textContent = (currentQ + 1) + " / " + total;
+  document.getElementById("question-num").textContent   = "Q" + (currentQ + 1);
+  document.getElementById("question-text").textContent  = q.text;
+  document.getElementById("choice-1").textContent       = "① " + q.a;
+  document.getElementById("choice-2").textContent       = "② " + q.b;
+  selectedChoice = -1;
+  document.getElementById("choice-1").classList.remove("selected");
+  document.getElementById("choice-2").classList.remove("selected");
+  document.getElementById("next-btn").disabled = true;
+  document.getElementById("next-btn").textContent = currentQ === total - 1 ? "결과 보기 🎉" : "다음 →";
+}
+
+function selectChoice(idx) {
+  selectedChoice = idx;
+  document.getElementById("choice-1").classList.toggle("selected", idx === 0);
+  document.getElementById("choice-2").classList.toggle("selected", idx === 1);
+  document.getElementById("next-btn").disabled = false;
+}
+
+function nextQuestion() {
+  if (selectedChoice === -1) return;
+  const q = QUESTIONS[currentQ];
+  testAnswers.push(selectedChoice === 0 ? q.scoreA : q.scoreB);
+  currentQ++;
+  if (currentQ >= QUESTIONS.length) finishTest();
+  else renderQuestion();
+}
+
+function confirmQuit() {
+  const modal = document.getElementById("quit-modal");
+  modal.style.display = "flex";
+}
+function closeQuitModal() {
+  document.getElementById("quit-modal").style.display = "none";
+}
+function doQuit() {
+  closeQuitModal();
+  showScreen("main");
+}
+
+// ── 검사 완료 ────────────────────────────────────────────────────────────
+
+function finishTest() {
+  const scores = { L:0,F:0,O:0,B:0,V:0,S:0,E:0,R:0 };
+  testAnswers.forEach(s => scores[s]++);
+  const code =
+    (scores.L >= scores.F ? "L" : "F") +
+    (scores.O >= scores.B ? "O" : "B") +
+    (scores.V >= scores.S ? "V" : "S") +
+    (scores.E >= scores.R ? "E" : "R");
+
+  const now = new Date();
+  const dateStr = now.getFullYear() + "-" +
+    String(now.getMonth()+1).padStart(2,"0") + "-" +
+    String(now.getDate()).padStart(2,"0") + " " +
+    String(now.getHours()).padStart(2,"0") + ":" +
+    String(now.getMinutes()).padStart(2,"0");
+
+  const users = loadUsers();
+  users[currentUser].history.push({ date: dateStr, type: code });
+  saveUsers(users);
+  broadcastRankingUpdate(code);  // 글로벌 순위에 반영
+  showResult(code);
+}
+
+// ── 결과 화면 ────────────────────────────────────────────────────────────
+
+function buildResultDetailHTML(code) {
+  const info = getTypeInfo(code);
+  return `
+    <div class="result-section">
+      <div class="result-section-title"><span class="icon-badge pink"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></span></span>어떤 유형이에요?</div>
+      <div class="result-section-text">${info.desc}</div>
+    </div>
+    <div class="result-section">
+      <div class="result-section-title"><span class="icon-badge rose"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3z"/><path d="M7 11l3-7a2 2 0 0 1 2 2v3h6a2 2 0 0 1 2 2.2l-1.2 6A2 2 0 0 1 16.8 19H7"/></svg></span></span>장점</div>
+      <div class="result-section-text">${info.pros}</div>
+    </div>
+    <div class="result-section">
+      <div class="result-section-title"><span class="icon-badge mauve"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 15s1.5-2 4-2 4 2 4 2"/><path d="M9 9h.01M15 9h.01" stroke-width="2.6"/></svg></span></span>단점</div>
+      <div class="result-section-text">${info.cons}</div>
+    </div>
+    <div class="result-section">
+      <div class="result-section-title"><span class="icon-badge blush"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a6 6 0 0 0-4 10.5c.7.7 1 1.3 1 2.5h6c0-1.2.3-1.8 1-2.5A6 6 0 0 0 12 2z"/></svg></span></span>이렇게 해봐요!</div>
+      <div class="result-section-text">${info.tip}</div>
+    </div>
+  `;
+}
+
+function buildResultCompatHTML(code) {
+  const info = getTypeInfo(code);
+  const goodInfo = getTypeInfo(info.good);
+  const badInfo  = getTypeInfo(info.bad);
+  return `
+    <div class="result-section-title" style="margin-bottom:12px"><span class="icon-badge pink"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 21s-7.5-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2 4.5-9.5 9-9.5 9z"/><path d="M9 12l2 2 4-4" stroke-width="1.6"/></svg></span></span>성격 궁합</div>
+    <div class="compat-row">
+      <div class="compat-card good">
+        <div class="compat-label good"><span class="icon-badge" style="background:#D4527E;width:16px;height:16px;border-radius:5px;font-size:10px;vertical-align:-3px;margin-right:3px"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M12 21s-7.5-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2 4.5-9.5 9-9.5 9z"/></svg></span></span>찰떡 궁합</div>
+        <div class="compat-type">${info.good}</div>
+        <div class="compat-name">${goodInfo.name}</div>
+        <div class="compat-desc">${goodInfo.keyword}</div>
+      </div>
+      <div class="compat-card bad">
+        <div class="compat-label bad"><span class="icon-badge" style="background:#AAA;width:16px;height:16px;border-radius:5px;font-size:10px;vertical-align:-3px;margin-right:3px"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M7 18a4 4 0 1 1 .5-7.9A5 5 0 0 1 17 9a4 4 0 0 1 0 8H7z"/></svg></span></span>어려운 궁합</div>
+        <div class="compat-type">${info.bad}</div>
+        <div class="compat-name">${badInfo.name}</div>
+        <div class="compat-desc">${badInfo.keyword}</div>
+      </div>
+    </div>
+  `;
+}
+
+// ── LOVE-TI 유형 설명 (4개 성향 가이드) ───────────────────────────────────
+
+// 4개 성향(자리)별 데이터: 아이콘, 색상, 두 옵션의 의미
+const TRAIT_GUIDE = [
+  {
+    label: "첫 번째 성향", emoji: "❤️", color: "#D4527E", bg: "#FBEAF0",
+    icon: '<path d="M12 21s-7.5-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2 4.5-9.5 9-9.5 9z"/>',
+    options: [
+      { letter: "L", name: "Love", desc: "사랑을 표현하는 데 적극적이며 감정을 솔직하게 드러내는 편입니다." },
+      { letter: "F", name: "Fear", desc: "신중하고 조심스러운 성향으로, 상대방의 반응을 먼저 살피는 편입니다." },
+    ],
+  },
+  {
+    label: "두 번째 성향", emoji: "💛", color: "#9B7FD4", bg: "#EFEAFB",
+    icon: '<path d="M4 4h16v10H8l-4 4V4z"/>',
+    options: [
+      { letter: "O", name: "Open", desc: "마음을 쉽게 열고 상대와 소통하는 것을 좋아합니다." },
+      { letter: "B", name: "Barrier", desc: "쉽게 마음을 열지 않고 시간을 두고 관계를 만들어 갑니다." },
+    ],
+  },
+  {
+    label: "세 번째 성향", emoji: "💚", color: "#C04A70", bg: "#FBEAF0",
+    icon: '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3z"/>',
+    options: [
+      { letter: "V", name: "Value", desc: "신뢰와 가치관을 중요하게 생각하며 안정적인 관계를 선호합니다." },
+      { letter: "S", name: "Spark", desc: "설렘과 재미를 중요하게 생각하며 새로운 경험을 즐깁니다." },
+    ],
+  },
+  {
+    label: "네 번째 성향", emoji: "💜", color: "#7C5FC9", bg: "#EFEAFB",
+    icon: '<path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7L5.5 5.5M18.5 18.5 17 17M7 17l-1.5 1.5M18.5 5.5 17 7"/><circle cx="12" cy="12" r="2.3"/>',
+    options: [
+      { letter: "E", name: "Express", desc: "감정을 표현하는 데 익숙하며 애정 표현을 잘하는 편입니다." },
+      { letter: "R", name: "Reserve", desc: "감정을 쉽게 표현하지 않고 차분하게 행동하는 편입니다." },
+    ],
+  },
+];
+
+// 작은 라인 아이콘 SVG 생성 헬퍼
+function guideSvg(path, size) {
+  return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true">${path}</svg>`;
+}
+
+// 옵션 한 칸(글자+이름+설명) 카드 HTML — 현재 결과에 포함된 글자는 강조 표시
+function buildTraitOptionHTML(opt, trait, isActive) {
+  return `
+    <div style="
+      display:flex; align-items:flex-start; gap:10px;
+      background:${isActive ? trait.bg : "#fff"};
+      border:1.5px solid ${isActive ? trait.color : "#F0E8EC"};
+      border-radius:12px; padding:10px 12px; margin-bottom:8px;
+    ">
+      <div style="
+        width:30px; height:30px; flex-shrink:0; border-radius:9px;
+        background:${trait.color}; color:#fff; font-weight:700; font-size:14px;
+        display:flex; align-items:center; justify-content:center;
+      ">${opt.letter}</div>
+      <div>
+        <div style="font-weight:700; font-size:13px; color:${trait.color}; margin-bottom:2px;">
+          ${opt.letter} (${opt.name})${isActive ? ' <span style="font-size:11px;font-weight:700;">✓ 내 유형</span>' : ''}
+        </div>
+        <div style="font-size:12.5px; color:#666; line-height:1.55;">${opt.desc}</div>
+      </div>
+    </div>
+  `;
+}
+
+// 성향 한 자리 전체 카드 HTML (아이콘+제목 + 두 옵션)
+function buildTraitCardHTML(trait, activeLetter) {
+  const optionsHTML = trait.options
+    .map(opt => buildTraitOptionHTML(opt, trait, opt.letter === activeLetter))
+    .join("");
+  return `
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+        <div style="
+          width:26px; height:26px; border-radius:8px; flex-shrink:0;
+          background:${trait.bg}; color:${trait.color};
+          display:flex; align-items:center; justify-content:center;
+        ">${guideSvg(trait.icon, 16)}</div>
+        <div style="font-family:var(--font-cute); font-weight:700; font-size:14px; color:var(--text);">
+          ${trait.emoji} ${trait.label}
+        </div>
+      </div>
+      ${optionsHTML}
+    </div>
+  `;
+}
+
+// 모달 전체 콘텐츠 생성 (현재 결과 코드가 있으면 글자별 강조 + 조합 설명 포함)
+function buildTypeGuideHTML(code) {
+  const introHTML = `
+    <p style="font-size:13px; color:#777; line-height:1.7; margin:4px 0 16px;">
+      LOVE-TI는 총 4개의 성향으로 이루어져 있으며, 각 자리마다 두 가지 성향 중
+      하나를 선택하여 최종 유형이 결정됩니다.
+    </p>
+  `;
+
+  const cardsHTML = TRAIT_GUIDE
+    .map((trait, i) => buildTraitCardHTML(trait, code ? code[i] : null))
+    .join("");
+
+  let comboHTML = "";
+  if (code && code.length === 4) {
+    const letters = code.split("");
+    const names = letters.map((l, i) => {
+      const opt = TRAIT_GUIDE[i].options.find(o => o.letter === l);
+      return opt ? `${opt.letter}(${opt.name})` : l;
+    });
+    comboHTML = `
+      <div class="card" style="background:var(--pink-light); border:1.5px solid var(--pink-mid);">
+        <div style="font-family:var(--font-cute); font-weight:700; font-size:14px; color:var(--pink); margin-bottom:6px;">
+          ✨ 나의 유형: ${code}
+        </div>
+        <div style="font-size:12.5px; color:#666; line-height:1.6;">
+          ${names.join(" + ")} 성향이 조합된 유형입니다.
+        </div>
+      </div>
+    `;
+  }
+
+  return introHTML + cardsHTML + comboHTML;
+}
+
+// 유형 설명 모달 열기/닫기
+function openTypeGuide() {
+  document.getElementById("type-guide-body").innerHTML = buildTypeGuideHTML(currentResultCode);
+  document.getElementById("type-guide-modal").style.display = "flex";
+}
+function closeTypeGuide() {
+  document.getElementById("type-guide-modal").style.display = "none";
+}
+
+function showResult(code) {
+  const info = getTypeInfo(code);
+  currentResultCode = code; // 유형 설명 모달에서 사용하기 위해 저장
+
+  document.getElementById("result-type-text").textContent = code;
+  document.getElementById("result-nickname").textContent  = info.name;
+  document.getElementById("result-keyword").innerHTML     = info.keyword;
+
+  document.getElementById("result-detail").innerHTML = buildResultDetailHTML(code);
+  document.getElementById("result-compat").innerHTML = buildResultCompatHTML(code);
+
+  showScreen("result");
+}
+
+// ── 검사 기록 ────────────────────────────────────────────────────────────
+
+function renderHistory() {
+  const history = (loadUsers()[currentUser]?.history || []);
+  const el = document.getElementById("history-list");
+  if (history.length === 0) {
+    el.innerHTML = `<div class="empty-state"><span class="empty-icon"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M3 9v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9"/><path d="M3 9h5l1.5 3h5L16 9h5"/></svg></span><p>아직 검사 기록이 없어요!<br>LOVE-TI 검사를 시작해 보세요 💕</p></div>`;
+    return;
+  }
+  const sorted = [...history].reverse();
+  el.innerHTML = `
+    <div class="card">
+      <div class="history-header"><span style="margin-right:6px;vertical-align:-2px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;flex-shrink:0" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>최근 검사 기록</div>
+      <div class="history-sub">최신순으로 보여드려요</div>
+      ${sorted.map(rec => {
+        const info = getTypeInfo(rec.type);
+        return `
+          <div class="history-item" style="cursor:pointer" onclick="showHistoryDetail('${rec.type}','${rec.date}')">
+            <div class="history-item-header">
+              <div class="history-type-wrap">
+                <div class="history-type">${rec.type}</div>
+                <div class="history-nickname">${info.name}</div>
+              </div>
+              <div class="history-date">${rec.date}</div>
+            </div>
+            <div class="history-item-body">
+              <div class="history-desc">${info.desc.slice(0, 80)}...</div>
+            </div>
+          </div>`;
+      }).join("")}
+    </div>
+  `;
+}
+
+// ── 오늘의 해결책 ────────────────────────────────────────────────────────
+
+function initSolution() {
+  // 확인 카드 보이기, 결과 숨기기
+  document.getElementById("solution-ask-card").style.display   = "block";
+  document.getElementById("solution-result-card").style.display = "none";
+}
+
+function revealSolution() {
+  const s = SOLUTIONS[Math.floor(Math.random() * SOLUTIONS.length)];
+  document.getElementById("solution-text").textContent = s.text;
+  document.getElementById("solution-ask-card").style.display    = "none";
+  document.getElementById("solution-result-card").style.display = "block";
+}
+
+function anotherSolution() {
+  const s = SOLUTIONS[Math.floor(Math.random() * SOLUTIONS.length)];
+  document.getElementById("solution-icon").textContent = s.icon;
+  document.getElementById("solution-text").textContent = s.text;
+}
+
+// ── 알림 ─────────────────────────────────────────────────────────────────
+
+function showAlert(id, msg, type) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.className   = "alert show alert-" + type;
+  setTimeout(() => el.classList.remove("show"), 3000);
+}
+
+// ── Enter 지원 ───────────────────────────────────────────────────────────
+
+document.getElementById("login-pw").addEventListener("keydown",  e => { if (e.key==="Enter") login(); });
+document.getElementById("signup-pw").addEventListener("keydown", e => { if (e.key==="Enter") signup(); });
+
+// ── 초기화 ───────────────────────────────────────────────────────────────
+
+(function init() {
+  // 저장된 로그인 세션이 있으면 바로 메인 화면으로 자동 로그인
+  // (외부에 공유된 사이트에서도 새로고침/재방문해도 로그인 정보가 유지됨)
+  if (restoreSession()) {
+    showScreen("main");
+  }
+  initRankingSync();
+})();
+</script>
+</body>
+</html>
